@@ -1,50 +1,58 @@
 === Clicklastica ===
 Contributors: digidepot
-Tags: content protection, disable right click, copy protection, frontend
+Tags: disable right click, block F12, content protection, copy protection, no dev tools, no text selection
 Requires at least: 5.0
-Tested up to: 6.9
-Stable tag: 1.1
+Tested up to: 7.0
+Stable tag: 1.4
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A lightweight frontend plugin to discourage casual content copying. No settings. Admin-safe.
+Clicklastica protects your site by silently blocking common content-copying actions like right-click, F12, drag, and keyboard shortcuts.
 
 == Description ==
 
-Clicklastica is a simple frontend content protection plugin for WordPress.
+Clicklastica is a lightweight WordPress plugin that runs silently in the background and blocks multiple browser actions that are commonly used to copy or steal website content.
 
-Once activated, it discourages casual content copying by disabling common actions such as right-click and text selection for website visitors.
+There is no settings page — just install and activate. The protection works instantly.
 
-There are no settings or configuration pages. The plugin works automatically after activation.
+The plugin only runs on the frontend and does not affect administrators or logged-in users.
 
-Administrators are never blocked and can use the site normally.
 
 == Features ==
 
-- Disables right-click and text selection for visitors
-- Runs only on the frontend
-- Never affects admin users
-- No settings, menus, or configuration
-- Lightweight and easy to use
+- Disable right-click context menu
+- Block F12 and developer tools
+- Disable keyboard shortcuts (Ctrl+C, Ctrl+U, Ctrl+S, Ctrl+X)
+- Block drag and drop
+- Disable text selection
+- Silent mode: no popup, no warning message
+- No settings or configuration needed
+- Admin-safe and frontend-only
 
 == FAQ ==
 
-= Why does it not block me when I test it? =
-Administrators are never blocked. To test the plugin, log out or open the site in an incognito/private window.
+= Why can I still right-click or select text? =
+If you're logged in as an admin, Clicklastica does not block you. Log out or test in an incognito window.
 
-= The plugin does not seem to work after activation =
-If your site uses hosting, browser, or CDN caching, clear the cache and then test again as a visitor.
+= Is there a settings page? =
+No. Clicklastica has no settings. All features are enabled by default for simplicity and performance.
+
+= Can users still bypass this? =
+Clicklastica blocks casual copying, but advanced users can still find ways using tools or code. No plugin can offer 100% protection.
 
 == Installation ==
 
 1. Upload the plugin to your WordPress site.
-2. Activate the plugin.
-3. Visit your site as a non-logged-in user to see the effect.
+2. Activate it from the Plugins screen.
+3. You're done! All features are now active on the frontend.
 
 == Changelog ==
 
-= 1.1 =
-- Stable release
-- Frontend-only protection
-- Admin-safe behavior
+= 1.4 =
+* Updated plugin description
+* Improved WordPress 7.0 compatibility
+* Minor cleanup and documentation updates
+* Initial stable release
+* Blocks right-click, F12, text selection, drag/drop, and shortcuts
+* No settings page — fully silent
