@@ -1,72 +1,88 @@
 === Clicklastica ===
 Contributors: digidepot
-Tags: disable right click, block F12, content protection, no dev tools, no text selection
+Tags: content protection, disable right click, prevent copy, disable long press, disable developer tools
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 1.5
 Requires PHP: 7.0
+Stable tag: 1.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Clicklastica protects your site by silently blocking common content-copying actions like right-click, F12, drag, and keyboard shortcuts.
+Clicklastica helps discourage casual content copying by blocking right-click, keyboard shortcuts, drag-and-drop, text selection, and long-press image actions.
 
 == Description ==
 
-Clicklastica is a lightweight WordPress plugin that runs silently in the background and blocks multiple browser actions that are commonly used to copy or steal website content.
+Clicklastica is a lightweight WordPress plugin that helps discourage casual copying of website content.
 
-There is no settings page — just install and activate. The protection works instantly.
+It silently blocks common actions used to copy text and images without displaying annoying popup messages. The plugin works automatically after activation and requires no configuration.
 
-The plugin only runs on the frontend and does not affect administrators or logged-in users.
+Clicklastica is designed to be simple, lightweight, and compatible with most WordPress themes and plugins.
 
 == Features ==
 
 * Disable right-click context menu
-* Block F12 and developer tools
-* Disable keyboard shortcuts (Ctrl+C, Ctrl+U, Ctrl+S, Ctrl+X)
-* Block drag and drop
+* Block common keyboard shortcuts including F12
+* Disable Ctrl+C, Ctrl+U, Ctrl+S and Ctrl+X
+* Disable drag and drop
 * Disable text selection
-* Silent mode: no popup, no warning message
-* No settings or configuration needed
-* Admin-safe and frontend-only
-
-== FAQ ==
-
-= Why can I still right-click or select text? =
-
-If you're logged in as an admin, Clicklastica does not block you. Log out or test in an incognito window.
-
-= Is there a settings page? =
-
-No. Clicklastica has no settings. All features are enabled by default for simplicity and performance.
-
-= Can users still bypass this? =
-
-Clicklastica blocks casual copying, but advanced users can still find ways using tools or code. No plugin can offer 100% protection.
-
-= Need more information? =
-
-Read the Clicklastica guide on [Garmahis.com](https://garmahis.com/click-blocker-a-free-wordpress-plugin-to-discourage-casual-content-copying/).
+* Improved mobile image protection for long press and image dragging
+* Silent protection with no popup messages
+* No settings required
+* Frontend only
+* Automatically bypasses administrators
 
 == Installation ==
 
-1. Upload the plugin to your WordPress site.
-2. Activate it from the Plugins screen.
-3. You're done! All features are now active on the frontend.
+1. Upload the plugin to the `/wp-content/plugins/` directory, or install it through the WordPress Plugins screen.
+2. Activate the plugin.
+3. Protection is enabled automatically.
+
+== Frequently Asked Questions ==
+
+= Does this completely prevent content theft? =
+
+No. Like all content protection plugins, Clicklastica helps discourage casual copying but cannot stop determined users.
+
+= Does it affect administrators? =
+
+No. Administrators are automatically excluded so they can continue editing and managing the website normally.
+
+= Does it work on mobile devices? =
+
+Yes. Clicklastica includes protection for Android devices and touchscreen browsers. Protection on Apple Safari may vary because of browser limitations.
 
 == Changelog ==
 
+= 1.6.2 =
+
+* Improved mobile image protection for long press and image dragging.
+* Improved compatibility with touchscreen browsers.
+* Kept administrator bypass and frontend-only behavior.
+* Prevents blocking forms, buttons and editable fields.
+* Updated plugin tags to comply with WordPress.org guidelines.
+
+= 1.6 =
+
+* Improved content protection.
+* Better compatibility with WordPress 7.0.
+* Performance improvements.
+
 = 1.5 =
 
-* Updated plugin icons
-* Refined plugin tags
-* Added guide link to documentation
-* Minor documentation improvements
+* Added administrator bypass.
+* Improved keyboard shortcut protection.
+* Better compatibility with modern browsers.
 
-= 1.5 =
+= 1.0 =
 
-* Updated plugin description
-* Improved WordPress 7.0 compatibility
-* Minor cleanup and documentation updates
-* Initial stable release
-* Blocks right-click, F12, text selection, drag/drop, and shortcuts
-* No settings page — fully silent
+* Initial release.
+* Disable right-click.
+* Block common keyboard shortcuts.
+* Disable text selection.
+* Disable drag and drop.
+
+== Upgrade Notice ==
+
+= 1.6.2 =
+
+Improved mobile protection, touchscreen compatibility, and updated plugin tags.
