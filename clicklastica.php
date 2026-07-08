@@ -2,7 +2,7 @@
 /*
 Plugin Name: Clicklastica
 Description: Discourage casual content copying on the frontend. No settings. Admin-safe.
-Version: 1.6.2
+Version: 1.6.3
 Author: digidepot
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -27,8 +27,8 @@ function clicklastica_image_protection_css() {
         return;
     }
 
-    // Never block administrators on frontend
-    if ( current_user_can( 'manage_options' ) ) {
+    // Never block users who can edit posts on frontend
+    if ( current_user_can( 'edit_posts' ) ) {
         return;
     }
     ?>
@@ -81,8 +81,8 @@ function clicklastica_enqueue_scripts() {
         return;
     }
 
-    // Never block administrators on frontend
-    if ( current_user_can( 'manage_options' ) ) {
+    // Never block users who can edit posts on frontend
+    if ( current_user_can( 'edit_posts' ) ) {
         return;
     }
 
@@ -90,9 +90,10 @@ function clicklastica_enqueue_scripts() {
         'clicklastica-script',
         plugin_dir_url( __FILE__ ) . 'assets/clicklastica.js',
         array(),
-        '1.6.2',
+        '1.6.3',
         true
     );
 }
 
 add_action( 'wp_enqueue_scripts', 'clicklastica_enqueue_scripts' );
+

@@ -4,7 +4,7 @@ Tags: content protection, disable right click, prevent copy, disable long press,
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.0
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,7 @@ Clicklastica is designed to be simple, lightweight, and compatible with most Wor
 * No settings required
 * Frontend only
 * Automatically bypasses administrators
+* Supports bypass for selected logged-in user roles
 
 == Installation ==
 
@@ -47,11 +48,21 @@ No. Like all content protection plugins, Clicklastica helps discourage casual co
 
 No. Administrators are automatically excluded so they can continue editing and managing the website normally.
 
+= Can I allow other user roles to bypass protection? =
+
+Yes. In addition to administrators, you can choose which logged-in user roles are excluded from content protection.
+
 = Does it work on mobile devices? =
 
 Yes. Clicklastica includes protection for Android devices and touchscreen browsers. Protection on Apple Safari may vary because of browser limitations.
 
 == Changelog ==
+
+= 1.6.3 =
+
+* Added support for bypassing protection for selected logged-in user roles.
+* Improved compatibility for websites with multiple user roles.
+* Minor code improvements.
 
 = 1.6.2 =
 
@@ -83,6 +94,6 @@ Yes. Clicklastica includes protection for Android devices and touchscreen browse
 
 == Upgrade Notice ==
 
-= 1.6.2 =
+= 1.6.3 =
 
-Improved mobile protection, touchscreen compatibility, and updated plugin tags.
+Added support for bypassing protection for selected logged-in user roles.
