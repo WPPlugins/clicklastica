@@ -2,9 +2,9 @@
 Contributors: digidepot
 Tags: content protection, disable right click, prevent copy, disable long press, disable developer tools
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 1.6.4
+Stable tag: 1.6.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,6 +64,10 @@ Yes. Clicklastica includes protection for Android devices and touchscreen browse
 
 == Changelog ==
 
+= 1.6.5 =
+
+* Tested compatibility with WordPress 7.2.
+
 = 1.6.4 =
 
 * Tested compatibility with WordPress 7.1.
@@ -104,6 +108,6 @@ Yes. Clicklastica includes protection for Android devices and touchscreen browse
 
 == Upgrade Notice ==
 
-= 1.6.4 =
+= 1.6.5 =
 
-Tested compatibility with WordPress 7.1.
+Tested compatibility with WordPress 7.2.

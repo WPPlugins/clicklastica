@@ -2,7 +2,7 @@
 /*
 Plugin Name: Clicklastica
 Description: Discourage casual content copying on the frontend. No settings. Admin-safe.
-Version: 1.6.4
+Version: 1.6.5
 Author: digidepot
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
