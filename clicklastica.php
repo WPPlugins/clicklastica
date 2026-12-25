@@ -2,7 +2,7 @@
 /*
 Plugin Name: Clicklastica
 Description: Discourage casual content copying on the frontend. No settings. Admin-safe.
-Version: 1.6.5
+Version: 1.6.6
 Author: digidepot
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -15,45 +15,53 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 /**
- * Add light image protection CSS
- * - Helps reduce iOS image callout / long-press menu
- * - Prevents image selection and dragging
- * - Image-only, so it does not affect normal links, buttons, forms, or text globally
+ * Keep frontend protection and the body class under the same access checks.
  */
-function clicklastica_image_protection_css() {
+function clicklastica_should_protect() {
+    return ! is_admin() && ! current_user_can( 'edit_posts' );
+}
 
-    // Do not run in wp-admin
-    if ( is_admin() ) {
-        return;
+/**
+ * Mark protected frontend pages for scoped styling.
+ */
+function clicklastica_protection_body_class( $classes ) {
+    if ( clicklastica_should_protect() ) {
+        $classes[] = 'clicklastica-protected';
     }
 
-    // Never block users who can edit posts on frontend
-    if ( current_user_can( 'edit_posts' ) ) {
+    return $classes;
+}
+
+add_filter( 'body_class', 'clicklastica_protection_body_class' );
+
+/**
+ * Scope selection and mobile image protection to protected pages.
+ * Keep normal editing and form fields selectable.
+ */
+function clicklastica_image_protection_css() {
+    if ( ! clicklastica_should_protect() ) {
         return;
     }
     ?>
     <style id="clicklastica-image-protection-css">
-    body {
+    body.clicklastica-protected {
         -webkit-user-select: none !important;
         -moz-user-select: none !important;
         -ms-user-select: none !important;
         user-select: none !important;
     }
 
-    input,
-    textarea,
-    select,
-    [contenteditable="true"] {
+    body.clicklastica-protected input,
+    body.clicklastica-protected textarea,
+    body.clicklastica-protected select,
+    body.clicklastica-protected [contenteditable="true"] {
         -webkit-user-select: text !important;
         -moz-user-select: text !important;
         -ms-user-select: text !important;
         user-select: text !important;
     }
 
-    img,
-    a img,
-    picture img,
-    figure img {
+    body.clicklastica-protected img {
         -webkit-touch-callout: none !important;
         -webkit-user-select: none !important;
         -moz-user-select: none !important;
@@ -76,13 +84,7 @@ add_action( 'wp_head', 'clicklastica_image_protection_css' );
  */
 function clicklastica_enqueue_scripts() {
 
-    // Do not run in wp-admin
-    if ( is_admin() ) {
-        return;
-    }
-
-    // Never block users who can edit posts on frontend
-    if ( current_user_can( 'edit_posts' ) ) {
+    if ( ! clicklastica_should_protect() ) {
         return;
     }
 
@@ -90,7 +92,7 @@ function clicklastica_enqueue_scripts() {
         'clicklastica-script',
         plugin_dir_url( __FILE__ ) . 'assets/clicklastica.js',
         array(),
-        '1.6.4',
+        '1.6.6',
         true
     );
 }

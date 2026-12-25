@@ -1,7 +1,7 @@
 (function () {
     'use strict';
 
-    // Never interfere with form fields or editable areas
+    // Never interfere with form fields or editable areas.
     function isFormElement(el) {
         return el && (
             el.tagName === 'INPUT' ||
@@ -11,78 +11,32 @@
         );
     }
 
-    /* =========================
-     * Disable Right Click (Chrome-safe)
-     * ========================= */
-
-    // Primary global handler (Chrome reliable)
-    document.oncontextmenu = function (e) {
-        if (isFormElement(e.target)) return true;
-        return false;
-    };
-
-    // Capture-phase block (extra safety)
-    document.addEventListener(
-        'contextmenu',
-        function (e) {
-            if (isFormElement(e.target)) return;
-            e.preventDefault();
-        },
-        true
-    );
-
-    // Prevent image drag ("Save image" workaround)
-    document.addEventListener('dragstart', function (e) {
-        if (isFormElement(e.target)) return;
-        if (e.target && e.target.tagName === 'IMG') {
+    function preventOutsideForm(e) {
+        if (!isFormElement(e.target)) {
             e.preventDefault();
         }
-    });
+    }
 
-    /* =========================
-     * Disable F12 / DevTools
-     * ========================= */
+    // Use listeners instead of overwriting document.oncontextmenu.
+    document.addEventListener('contextmenu', preventOutsideForm, true);
+
+    // One listener per event keeps the existing protection without duplication.
+    document.addEventListener('dragstart', preventOutsideForm);
+    document.addEventListener('selectstart', preventOutsideForm);
+
     document.addEventListener('keydown', function (e) {
         if (isFormElement(e.target)) return;
 
+        var key = e.key.toLowerCase();
         if (
             e.key === 'F12' ||
-            (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase()))
+            (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(key)) ||
+            ((e.ctrlKey || e.metaKey) && ['c', 'u', 's', 'x'].includes(key))
         ) {
             e.preventDefault();
         }
     });
 
-    /* =========================
-     * Block common keyboard shortcuts
-     * ========================= */
-    document.addEventListener('keydown', function (e) {
-        if (isFormElement(e.target)) return;
-
-        if (
-            (e.ctrlKey || e.metaKey) &&
-            ['c', 'u', 's', 'x'].includes(e.key.toLowerCase())
-        ) {
-            e.preventDefault();
-        }
-    });
-
-    /* =========================
-     * Disable drag & drop
-     * ========================= */
-    document.addEventListener('dragstart', function (e) {
-        if (isFormElement(e.target)) return;
-        e.preventDefault();
-    });
-
-    /* =========================
-     * Disable text selection
-     * ========================= */
-    document.addEventListener('selectstart', function (e) {
-        if (isFormElement(e.target)) return;
-        e.preventDefault();
-    });
-
-    // Silent mode: intentionally no alerts or messages
+    // Silent mode: intentionally no alerts or messages.
 
 })();

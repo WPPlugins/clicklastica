@@ -4,7 +4,7 @@ Tags: content protection, disable right click, prevent copy, disable long press,
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 1.6.5
+Stable tag: 1.6.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,9 @@ Clicklastica is designed to be simple, lightweight, and compatible with most Wor
 
 The plugin helps protect website content by blocking right-click context menus, common keyboard shortcuts, text selection, drag-and-drop actions, and mobile image long-press behaviors.
 
-Clicklastica runs only on the frontend and does not affect website administrators. Administrators are automatically bypassed so they can continue editing and managing the website normally. Selected logged-in user roles can also be excluded from protection.
+Clicklastica runs only on the frontend. Logged-in users with the edit_posts capability, including administrators and standard editors, authors and contributors, are automatically excluded from protection.
+
+Scoped CSS and isolated JavaScript variables help reduce potential conflicts with other WordPress plugins and themes. Protection remains page-wide, so some interactions provided by other plugins may still be affected.
 
 Clicklastica does not guarantee complete protection against advanced users. Like all browser-based protection tools, determined users may still find ways to access content. However, it helps reduce casual copying attempts without annoying visitors with popup messages or complicated settings.
 
@@ -36,7 +38,8 @@ Clicklastica does not guarantee complete protection against advanced users. Like
 * No settings required
 * Frontend only
 * Automatically bypasses administrators
-* Supports bypass for selected logged-in user roles
+* Automatically bypasses users with the edit_posts capability
+* Scoped CSS and isolated JavaScript for improved compatibility
 
 == Installation ==
 
@@ -56,13 +59,19 @@ No. Administrators are automatically excluded so they can continue editing and m
 
 = Can I allow other user roles to bypass protection? =
 
-Yes. In addition to administrators, you can choose which logged-in user roles are excluded from content protection.
+Users with the edit_posts capability are automatically excluded. Clicklastica does not provide a role-selection setting.
 
 = Does it work on mobile devices? =
 
 Yes. Clicklastica includes protection for Android devices and touchscreen browsers. Protection on Apple Safari may vary because of browser limitations.
 
 == Changelog ==
+
+= 1.6.6 =
+
+* Scoped protection CSS to a dedicated frontend body class.
+* Improved JavaScript isolation and compatibility by preserving existing event handlers and removing duplicate listeners.
+* Kept existing protection and frontend user exemptions unchanged.
 
 = 1.6.5 =
 
@@ -107,6 +116,10 @@ Yes. Clicklastica includes protection for Android devices and touchscreen browse
 * Disable drag and drop.
 
 == Upgrade Notice ==
+
+= 1.6.6 =
+
+Improved CSS isolation and JavaScript event handling.
 
 = 1.6.5 =
 
